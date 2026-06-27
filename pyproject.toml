@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prep-tracker"
+version = "0.1.0"
+description = "A local, single-user spaced-repetition tracker for technical interview preparation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Siddharth Singh" }]
+keywords = ["interview", "spaced-repetition", "srs", "study-tracker"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+# The runtime uses only the Python standard library (sqlite3, decimal, argparse),
+# so there are no third-party runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.0",
+    "pytest>=7.0",
+]
+
+[project.scripts]
+prep-tracker = "prep_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+# Collect tests from the mirrored tests/ tree.
+testpaths = ["tests"]
+# src layout: put src/ on the import path so `import prep_tracker` works
+# without an editable install (pytest >= 7.0).
+pythonpath = ["src"]
+addopts = "-ra"
